@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: calling-llm-api
+
+# Qwen API 配置
+qwen:
+  # 请在此处填入您的DashScope API Key
+  api-key: ${QWEN_API_KEY:sk-ff86869005254ca0920b87fe1a12a552}
+  api-url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
+  timeout: 30000
+
+logging:
+  level:
+    com.laoliu.springboot: DEBUG
+    org.springframework.web: DEBUG

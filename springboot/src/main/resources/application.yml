@@ -8,7 +8,7 @@ spring:
 # Qwen API 配置
 qwen:
   # 请在此处填入您的DashScope API Key
-  api-key: ${QWEN_API_KEY:sk-ff86869005254ca0920b87fe1a12a552}
+  api-key: ${QWEN_API_KEY:YOUR_API_KEY_HERE}
   api-url: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
   timeout: 30000
 

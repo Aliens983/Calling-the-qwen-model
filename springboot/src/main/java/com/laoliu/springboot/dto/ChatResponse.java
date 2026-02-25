@@ -1,5 +1,8 @@
 package com.laoliu.springboot.dto;
 
+/**
+ * @author 25516
+ */
 public class ChatResponse {
     private String response;
     private boolean success;

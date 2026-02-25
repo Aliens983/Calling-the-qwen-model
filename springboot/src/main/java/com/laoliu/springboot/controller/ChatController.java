@@ -5,9 +5,11 @@ import com.laoliu.springboot.dto.ChatResponse;
 import com.laoliu.springboot.service.QwenService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * @author 25516
+ */
 @RestController
 @RequestMapping("/api/chat")
 @CrossOrigin(origins = "*") // 生产环境应指定具体域名
@@ -15,8 +17,11 @@ public class ChatController {
 
     private static final Logger logger = LoggerFactory.getLogger(ChatController.class);
 
-    @Autowired
-    private QwenService qwenService;
+    private final QwenService qwenService;
+
+    public ChatController(QwenService qwenService) {
+        this.qwenService = qwenService;
+    }
 
     @PostMapping("/qwen")
     public ChatResponse chatWithQwen(@RequestBody ChatRequest request) {

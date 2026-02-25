@@ -3,12 +3,16 @@ package com.laoliu.springboot.config;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+/**
+ * @author 25516
+ */
 @Component
 @ConfigurationProperties(prefix = "qwen")
 public class QwenConfig {
     private String apiKey;
     private String apiUrl = "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation";
-    private int timeout = 30000; // 30秒超时
+    // 30秒超时
+    private int timeout = 30000;
 
     // Getter 和 Setter
     public String getApiKey() {

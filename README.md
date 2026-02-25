@@ -88,7 +88,7 @@ npm run dev
 ```json
 {
   "response": "AI生成的内容",
-  "success": true/false,
+  "success": "true/false",
   "errorMessage": "错误信息（如果有）",
   "model": "使用的模型名"
 }

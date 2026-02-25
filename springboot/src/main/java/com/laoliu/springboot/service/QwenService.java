@@ -7,7 +7,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -16,15 +15,21 @@ import org.springframework.web.reactive.function.client.WebClient;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * @author 25516
+ */
 @Service
 public class QwenService {
 
     private static final Logger logger = LoggerFactory.getLogger(QwenService.class);
 
-    @Autowired
-    private QwenConfig qwenConfig;
+    private final QwenConfig qwenConfig;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
+
+    public QwenService(QwenConfig qwenConfig) {
+        this.qwenConfig = qwenConfig;
+    }
 
     /**
      * 调用Qwen大模型API
@@ -61,7 +66,8 @@ public class QwenService {
             
             // 设置参数
             Map<String, Object> parameters = new HashMap<>();
-            parameters.put("result_format", "message"); // 返回格式为message
+            // 返回格式为message
+            parameters.put("result_format", "message");
             requestBody.put("parameters", parameters);
 
             // 发送请求并获取响应
@@ -70,7 +76,8 @@ public class QwenService {
                     .bodyValue(requestBody)
                     .retrieve()
                     .bodyToMono(String.class)
-                    .block(); // 在实际生产环境中，建议使用异步方式
+                    // 在实际生产环境中，建议使用异步方式
+                    .block();
 
             logger.info("Qwen API响应: {}", jsonResponse);
 
@@ -78,7 +85,7 @@ public class QwenService {
             JsonNode responseNode = objectMapper.readTree(jsonResponse);
             JsonNode choicesNode = responseNode.path("output").path("choices");
             
-            if (choicesNode.isArray() && choicesNode.size() > 0) {
+            if (choicesNode.isArray() && !choicesNode.isEmpty()) {
                 JsonNode messageNode = choicesNode.get(0).path("message");
                 String content = messageNode.path("content").asText();
                 
